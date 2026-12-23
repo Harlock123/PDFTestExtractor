@@ -36,9 +36,9 @@ jobs:
       - name: Run it on a sample PDF
         # There are no tests: this is the check AGENTS.md asks for. It must find text and write the .txt.
         run: |
-          out="$(dotnet run --project PDFTestExtractor -c Release --no-build -- "PDFTestExtractor/SampleFiles/COB TEST_PROF (1).pdf")"
+          out="$(dotnet run --project PDFTestExtractor -c Release --no-build -- PDFTestExtractor/SampleFiles/sample.pdf)"
           grep -q -- '--- Page 1 ---' <<<"$out"
-          test -s "PDFTestExtractor/SampleFiles/COB TEST_PROF (1).txt"
+          test -s PDFTestExtractor/SampleFiles/sample.txt
 
   publish:
     needs: [build]
@@ -80,7 +80,7 @@ jobs:
               out="$("$dir/PDFTestExtractor" --version)"
               echo "$out"
               [ "$out" = "PDFTestExtractor $version" ]
-              "$dir/PDFTestExtractor" "PDFTestExtractor/SampleFiles/COB TEST_PROF (1).pdf" | grep -q -- '--- Page 1 ---' ;;
+              "$dir/PDFTestExtractor" PDFTestExtractor/SampleFiles/sample.pdf | grep -q -- '--- Page 1 ---' ;;
             linux-musl-x64)
               out="$(docker run --rm -v "$PWD/$dir:/app:ro" alpine:3 sh -c 'apk add --no-cache -q libstdc++ libgcc >/dev/null && /app/PDFTestExtractor --version')"
               echo "$out"

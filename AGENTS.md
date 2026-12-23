@@ -13,7 +13,7 @@ file with the same name.
 
 ```bash
 dotnet build PDFTestExtractor.sln
-dotnet run --project PDFTestExtractor -- "PDFTestExtractor/SampleFiles/COB TEST_INST (1).pdf"
+dotnet run --project PDFTestExtractor -- PDFTestExtractor/SampleFiles/sample.pdf
 dotnet publish PDFTestExtractor/PDFTestExtractor.csproj -c Release -r <rid>   # one self-contained file per platform
 dotnet run --project PDFTestExtractor -- --version
 ```
@@ -29,8 +29,8 @@ prints `PDFTestExtractor <version>` and exits. There are no tests yet.
 - `PDFTestExtractor/Program.cs`: the whole program.
   - `Main` checks the argument (present, exists, `.pdf` extension) and prints errors rather than throwing.
   - `ExtractTextFromPdf` reads each page's `Text` and adds a `--- Page N ---` header for non-empty pages.
-- `PDFTestExtractor/SampleFiles/`: two sample PDFs and a `.docx` to try it on. They are health-claim forms and
-  EOB screenshots: don't add more real ones, and never ship them in a release.
+- `PDFTestExtractor/SampleFiles/sample.pdf`: a made-up four-page PDF to try it on (CI runs the tool on it). Never
+  add real documents here: the repo is public. The real health-claim samples it once held were purged from history.
 - `PDFTestExtractor/Assets/`: the icon (see below).
 - `.github/workflows/build.yml`: CI. Builds with warnings as errors, runs the tool on a sample PDF, publishes every
   platform, refreshes the `latest` pre-release from `main`, and makes a release on a `v*` tag (its notes start with
@@ -53,5 +53,5 @@ prints `PDFTestExtractor <version>` and exits. There are no tests yet.
 
 ## Making a change
 
-- Check by running it on the sample PDFs, since there are no tests.
+- Check by running it on the sample PDF, since there are no tests.
 - Update `README.md` if the arguments or output change.
