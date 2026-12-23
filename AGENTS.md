@@ -14,10 +14,12 @@ file with the same name.
 ```bash
 dotnet build PDFTestExtractor.sln
 dotnet run --project PDFTestExtractor -- "PDFTestExtractor/SampleFiles/COB TEST_INST (1).pdf"
-dotnet publish PDFTestExtractor -c Release -r <rid>    # PublishAot is on: a native single binary per platform
+dotnet publish PDFTestExtractor/PDFTestExtractor.csproj -c Release -r <rid>   # one self-contained file per platform
+dotnet run --project PDFTestExtractor -- --version
 ```
 
-The program takes one argument, the path to a `.pdf` file. With none it prints a usage line. There are no tests yet.
+The program takes one argument, the path to a `.pdf` file. With none it prints a usage line; `--version` (or `-v`)
+prints `PDFTestExtractor <version>` and exits. There are no tests yet.
 
 ## Layout
 
@@ -27,14 +29,27 @@ The program takes one argument, the path to a `.pdf` file. With none it prints a
 - `PDFTestExtractor/Program.cs`: the whole program.
   - `Main` checks the argument (present, exists, `.pdf` extension) and prints errors rather than throwing.
   - `ExtractTextFromPdf` reads each page's `Text` and adds a `--- Page N ---` header for non-empty pages.
-- `PDFTestExtractor/SampleFiles/`: two sample PDFs and a `.docx` to try it on.
+- `PDFTestExtractor/SampleFiles/`: two sample PDFs and a `.docx` to try it on. They are health-claim forms and
+  EOB screenshots: don't add more real ones, and never ship them in a release.
+- `PDFTestExtractor/Assets/`: the icon (see below).
+- `.github/workflows/build.yml`: CI. Builds with warnings as errors, runs the tool on a sample PDF, publishes every
+  platform, refreshes the `latest` pre-release from `main`, and makes a release on a `v*` tag (its notes start with
+  `packaging/release-install.md`). `tools/check_exe_icon.py` checks the Windows `.exe` kept its icon.
 
 ## Rules that keep it working
 
-- **Native AOT.** `PublishAot` and `InvariantGlobalization` are set. Avoid reflection-heavy code or packages that
-  don't support trimming, or the published build will warn or fail.
+- **One self-extracting file, not native AOT.** The project publishes self-contained with `PublishSingleFile`,
+  `IncludeNativeLibrariesForSelfExtract` and `IncludeAllContentForSelfExtract`. Don't turn on `PublishAot` or
+  trimming: PdfPig finds its content-stream operators by reflection, and a trimmed/AOT build starts but fails on
+  every PDF ("An operation type was defined without the public const Symbol being declared").
+- **The version** is set once, `<Version>` in `PDFTestExtractor.csproj`; tag releases `v<that version>`.
+- **The icon.** `Assets/AppIcon.svg` (and `AppIcon-small.svg`, the same picture with heavier lines for 24 px and
+  under) is the source; `Assets/make-icons.sh` renders `AppIcon.ico` (embedded in the `.exe` via
+  `ApplicationIcon`), `AppIcon.png` and `AppIcon.icns`. Change the SVGs, run the script, look at the small sizes,
+  and commit what it writes. It shows a PDF page whose text comes out in a terminal prompt; keep it distinct from
+  the sibling PDFTextExtractor and PDFToImageExtractor icons.
 - **It writes a file.** A run on a sample PDF creates a `.txt` beside it in `SampleFiles/`. Don't commit those.
-  There is no `.gitignore`, so also keep `bin/` and `obj/` out of commits.
+  `.gitignore` keeps those, `bin/` and `obj/` out.
 
 ## Making a change
 

@@ -1,0 +1,4 @@
+bin/
+obj/
+# Text the tool writes beside the sample PDFs
+PDFTestExtractor/SampleFiles/*.txt

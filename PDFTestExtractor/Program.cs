@@ -8,11 +8,23 @@ namespace PdfTextExtractor
 {
     class Program
     {
+        /// <summary>"0.1.0", from the Version in the project file.</summary>
+        static string Version =>
+            typeof(Program).Assembly.GetName().Version is { } v ? $"{v.Major}.{v.Minor}.{v.Build}" : "?";
+
         static void Main(string[] args)
         {
+            // Lets a build check that a published program starts.
+            if (args is ["--version" or "-v"])
+            {
+                Console.WriteLine($"PDFTestExtractor {Version}");
+                return;
+            }
+
             if (args.Length == 0)
             {
-                Console.WriteLine("Usage: PdfTextExtractor.exe <path-to-pdf-file>");
+                Console.WriteLine("Usage: PDFTestExtractor <path-to-pdf-file>");
+                Console.WriteLine("       PDFTestExtractor --version");
                 return;
             }
 

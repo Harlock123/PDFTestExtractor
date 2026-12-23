@@ -5,8 +5,20 @@
         <TargetFramework>net9.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
-        <PublishAot>true</PublishAot>
+        <!-- Published as one self-contained, self-extracting file per platform (no .NET to install). Not native
+             AOT or trimmed: PdfPig finds its content-stream operators by reflection, which trimming breaks
+             (an AOT build starts but fails on every PDF). -->
+        <PublishSingleFile>true</PublishSingleFile>
+        <SelfContained>true</SelfContained>
+        <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+        <IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+        <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+        <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
         <InvariantGlobalization>true</InvariantGlobalization>
+        <!-- The one place the version is set: the version option prints it, and the release tag is v<this>. -->
+        <Version>0.1.0</Version>
+        <!-- Assets/make-icons.sh renders it from Assets/AppIcon.svg; it is embedded in the Windows .exe. -->
+        <ApplicationIcon>Assets/AppIcon.ico</ApplicationIcon>
     </PropertyGroup>
 
     <ItemGroup>

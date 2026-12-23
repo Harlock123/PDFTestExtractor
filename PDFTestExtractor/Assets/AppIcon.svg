@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- PDFTestExtractor's icon: a PDF page whose lines of text are pulled out into a terminal prompt (it's a
+       command-line text extractor), on the dark panel the AVA apps share.
+       The source of AppIcon.ico, AppIcon.png and AppIcon.icns: run make-icons.sh after changing it.
+       AppIcon-small.svg is the same picture with fewer lines, for 24 px and under. -->
+  <defs>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#24283b"/>
+      <stop offset="1" stop-color="#16161e"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e6ebff"/>
+      <stop offset="1" stop-color="#b8c2ea"/>
+    </linearGradient>
+    <linearGradient id="badge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f3549"/>
+      <stop offset="1" stop-color="#1a1b26"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#panel)"/>
+  <rect x="8.5" y="8.5" width="239" height="239" rx="51.5" fill="none" stroke="#7aa2f7" stroke-opacity="0.55" stroke-width="5"/>
+
+  <!-- the PDF page, corner folded -->
+  <path d="M40 34 H132 L168 70 V196 Q168 206 158 206 H50 Q40 206 40 196 Z" fill="url(#paper)"/>
+  <path d="M132 34 V62 Q132 70 140 70 H168 Z" fill="#8390c4"/>
+  <rect x="28" y="52" width="80" height="34" rx="8" fill="#f7768e"/>
+  <text x="68" y="78" font-family="DejaVu Sans, Arial, sans-serif" font-weight="bold" font-size="27" fill="#ffffff" text-anchor="middle">PDF</text>
+  <!-- its lines of text -->
+  <g stroke="#3d59a1" stroke-width="10" stroke-linecap="round">
+    <path d="M58 110 H148"/>
+    <path d="M58 134 H132"/>
+    <path d="M58 158 H112"/>
+    <path d="M58 182 H100"/>
+  </g>
+
+  <!-- the terminal the text comes out in -->
+  <rect x="118" y="132" width="116" height="94" rx="20" fill="url(#badge)" stroke="#9ece6a" stroke-width="5"/>
+  <g fill="none" stroke="#9ece6a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M140 160 L160 178 L140 196"/>
+    <path d="M172 198 H210"/>
+  </g>
+</svg>
